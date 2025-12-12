@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; background:#e8e8e8; display:flex; justify-content:center; }
+        .card { background:white; padding:30px; margin-top:50px; width:300px; border-radius:10px; box-shadow:0 0 10px #ccc; }
+        input { width:100%; padding:10px; margin:8px 0; border:1px solid #aaa; border-radius:5px; }
+        button { width:100%; padding:10px; background:#2196F3; border:none; color:white; border-radius:5px; cursor:pointer; }
+        button:hover { background:#0b7dda; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPass" placeholder="Password" required>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPass").value;
+
+    if(!email || !password) {
+        alert("All fields are required!");
+        return;
+    }
+
+    fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+    })
+    .then(res => {
+        if(!res.ok) throw new Error("Invalid login");
+        return res.text();
+    })
+    .then(msg => {
+        alert(msg);
+        if(msg === "Login Successful!") window.location.href = "home.html";
+    })
+    .catch(err => alert(err));
+}
+</script>
+</body>
+</html>
